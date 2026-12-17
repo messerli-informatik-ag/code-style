@@ -1,4 +1,12 @@
 # Changelog
+## Unreleased
+* Update StyleCop.Analyzers to 1.3.180 ([release](https://github.com/DotNetAnalyzers/StyleCopAnalyzers/releases/tag/1.3.180))
+    * This is the first stable release since 1.1.118 and adds support for C# 8 up to C# 15.
+    * The new rules `SA1143`, `SA1315`, `SA1317`, `SA1653` and `SA1654` are reported as warnings (StyleCop's default), since they are not configured in our ruleset yet.
+* Update IDisposableAnalyzers to 4.0.8.
+    * IDisposableAnalyzers now requires Roslyn 4.5 or newer, i.e. Visual Studio 2022 17.5 or .NET SDK 7.0.200.
+* `Messerli.CodeStyle.Analyzers` is now built against Roslyn 4.5 (previously 3.8) and Funcky 4.1.0.
+
 ## 2.3.0
 * Update StyleCop.Analyzers to 1.2.0-beta.507 ([release](https://github.com/DotNetAnalyzers/StyleCopAnalyzers/releases/tag/1.2.0-beta.507))
     * Most notably this version adds support for list patterns.
