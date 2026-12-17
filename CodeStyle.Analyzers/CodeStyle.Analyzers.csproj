@@ -4,6 +4,11 @@
         <AssemblyName>Messerli.CodeStyle.Analyzers</AssemblyName>
         <RootNamespace>Messerli.CodeStyle.Analyzers</RootNamespace>
         <LangVersion>9.0</LangVersion>
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <!-- RS1038: The analyzer and its code fix live in the same assembly, which therefore references Microsoft.CodeAnalysis.Workspaces.
+                     The analyzer itself does not use any Workspaces API, so it is safe to load during command line builds.
+                     See https://github.com/dotnet/roslyn/blob/main/docs/roslyn-analyzers/rules/RS1038.md -->
+        <NoWarn>$(NoWarn);RS1038</NoWarn>
     </PropertyGroup>
     <PropertyGroup>
         <Version>0.1.0</Version>
@@ -16,9 +21,11 @@
         <IncludeBuildOutput>false</IncludeBuildOutput>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.2" />
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="3.8.0" />
-        <PackageReference Include="Funcky" Version="2.3.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+        <!-- The Roslyn version referenced here is the minimum compiler version that is able to load our analyzers.
+             Do not update this to the latest version; keep it in sync with the oldest Roslyn version required by the analyzers bundled in Messerli.CodeStyle (currently IDisposableAnalyzers). -->
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.5.0" />
+        <PackageReference Include="Funcky" Version="4.1.0" />
     </ItemGroup>
     <ItemGroup>
         <None Include="$(OutputPath)\$(AssemblyName).dll;$(OutputPath)\Funcky.dll" Visible="false">
