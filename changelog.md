@@ -6,6 +6,10 @@
 * Update IDisposableAnalyzers to 4.0.8.
     * IDisposableAnalyzers now requires Roslyn 4.5 or newer, i.e. Visual Studio 2022 17.5 or .NET SDK 7.0.200.
 * `Messerli.CodeStyle.Analyzers` is now built against Roslyn 4.5 (previously 3.8) and Funcky 4.1.0.
+* `Messerli.CodeStyle` now depends on `Messerli.CodeStyle.Analyzers`. The dependency was missing from the package so far, which means that `MESSERLI001` was only reported when the analyzers were referenced directly.
+
+## 2.3.1
+* Update StyleCop.Analyzers to 1.2.0-beta.556 ([release](https://github.com/DotNetAnalyzers/StyleCopAnalyzers/releases/tag/1.2.0-beta.556))
 
 ## 2.3.0
 * Update StyleCop.Analyzers to 1.2.0-beta.507 ([release](https://github.com/DotNetAnalyzers/StyleCopAnalyzers/releases/tag/1.2.0-beta.507))

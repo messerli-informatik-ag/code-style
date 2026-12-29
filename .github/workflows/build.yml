@@ -19,6 +19,8 @@ jobs:
       run: dotnet restore
     - name: Build
       run: dotnet build --configuration Release --no-restore
+    - name: Test
+      run: dotnet test --configuration Release --no-build
     - name: Pack
       run: dotnet pack CodeStyle/CodeStyle.csproj --configuration Release --no-restore --output nupkg
     - name: Test that files are importable by MSBuild
