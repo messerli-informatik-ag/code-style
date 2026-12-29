@@ -1,6 +1,6 @@
 ﻿using System.Threading.Tasks;
 using Xunit;
-using VerifyCodeStyle = Messerli.CodeStyle.Analyzers.Test.CSharpVerifier<Messerli.CodeStyle.Analyzers.InterfaceAnalyzers.PublicModifier.PublicModifierInterfaceAnalyzer, Messerli.CodeStyle.Analyzers.InterfaceAnalyzers.PublicModifier.PublicModifierInterfaceCodeFix, Microsoft.CodeAnalysis.Testing.Verifiers.XUnitVerifier>;
+using VerifyCodeStyle = Messerli.CodeStyle.Analyzers.Test.CSharpVerifier<Messerli.CodeStyle.Analyzers.InterfaceAnalyzers.PublicModifier.PublicModifierInterfaceAnalyzer, Messerli.CodeStyle.Analyzers.InterfaceAnalyzers.PublicModifier.PublicModifierInterfaceCodeFix, Microsoft.CodeAnalysis.Testing.DefaultVerifier>;
 
 namespace Messerli.CodeStyle.Analyzers.Test.PublicModifier
 {

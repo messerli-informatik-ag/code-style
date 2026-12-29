@@ -13,12 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-dotnet@v3
+    - uses: actions/checkout@v7
+    - uses: actions/setup-dotnet@v6
     - name: Install dependencies
       run: dotnet restore
     - name: Build
       run: dotnet build --configuration Release --no-restore
+    - name: Test
+      run: dotnet test --configuration Release --no-build
     - name: Pack
       run: dotnet pack CodeStyle/CodeStyle.csproj --configuration Release --no-restore --output nupkg
     - name: Test that files are importable by MSBuild
@@ -29,12 +31,12 @@ jobs:
     name: Generate NuGet Packages
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-dotnet@v3
+    - uses: actions/checkout@v7
+    - uses: actions/setup-dotnet@v6
       name: Install Current .NET SDK
     - name: Generate NuGet Packages
       run: dotnet pack --configuration Release --output nupkg
-    - uses: actions/upload-artifact@v3
+    - uses: actions/upload-artifact@v7
       if: success() && github.ref == 'refs/heads/main'
       with:
         name: nupkg

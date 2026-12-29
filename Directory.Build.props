@@ -12,6 +12,6 @@
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
     </PropertyGroup>
     <ItemGroup Label="Deterministic Builds and Source Link">
-        <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" Version="[1.1.1]" />
+        <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" Version="[11.0.101]" />
     </ItemGroup>
 </Project>

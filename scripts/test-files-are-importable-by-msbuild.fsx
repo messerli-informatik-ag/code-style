@@ -1,4 +1,4 @@
-#r "nuget: Messerli.TempDirectory,0.3.0"
+#r "nuget: Messerli.TempDirectory,0.3.1"
 
 open System.Diagnostics
 open System.IO
